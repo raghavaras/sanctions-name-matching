@@ -55,7 +55,7 @@ Distances: 0 = identical, 1 = nothing in common, empty = a name is missing. `yea
 
 ## Later: Fellegi-Sunter (EM)
 
-The six distances and the year gap can feed a Fellegi-Sunter model once binned into a few levels (for example exact, close, far, missing). Why a previous EM attempt may have given unreliable scores, to check here:
+The six distances and the year gap can feed a Fellegi-Sunter model once binned into a few levels (for example exact, close, far, missing). Why EM gave unreliable scores:
 
 - **Conditional independence is violated**: lastname and firstname grams, and the three distances of one field, are strongly correlated. Use one distance per field, or model the dependence.
 - **Biased pair sample**: blocking and the "shares a gram" rule remove most non-matches, so EM sees a distorted mix. The u-probabilities should be estimated from random pairs, not from candidates.
