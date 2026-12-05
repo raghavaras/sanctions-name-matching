@@ -63,4 +63,3 @@ The six distances and the year gap can feed a Fellegi-Sunter model once binned i
 - **Unidentifiable fit**: EM can converge to a split that is not "match vs non-match" (for example "common names vs rare names"). Fix good starting values and sanity-check on a small labelled set.
 - **Prior (match rate)**: with 40M x 200k pairs, the prior is tiny and sensitive to the blocking.
 
-A few hundred hand-labelled pairs would help to validate any scoring.
