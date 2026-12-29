@@ -1,5 +1,37 @@
 # name_match
 
+## Overview
+
+### The problem
+
+Banks and other regulated firms must check their customers against sanctions and politically exposed person (PEP) lists. The same person can appear with different accents, transliterations or spellings, and comparing every customer with every listed entity is impractical at bank scale: 40 million customers and 200,000 entities make 8 trillion possible pairs.
+
+### What this tool does
+
+This tool normalises names, deduplicates identical records and narrows the search to customers and entities with similar last names and compatible birth years. It then scores the remaining pairs with sparse matrix operations and returns six name-distance measures plus the difference in birth year. Customer files can be processed independently in parallel. The output is a set of scored candidate pairs for a downstream decision model or compliance review; the tool does not decide whether a pair is a match.
+
+### Key result
+
+**[runtime on N records]**, with **[X% reduction in pairs vs exhaustive comparison]** and **[X% recall on labelled matches]**.
+
+![Candidate pairs and matching performance](docs/name_matching.png)
+
+### Quick start
+
+Provide `cust_01.csv` (`cust_id, lastname, firstname, year_of_birth`) and `entities.csv` (`ent_id, lastname, firstname, year_of_birth`) as CSV files with headers. Run from the repository root:
+
+```bash
+pip install numpy pandas scipy
+python name_match.py idf --customers "cust_01.csv" --entities entities.csv --idf idf.pkl && \
+python name_match.py match --customers cust_01.csv --entities entities.csv --idf idf.pkl --out out_01.csv
+```
+
+### Tech stack
+
+**Python** · **NumPy** · **pandas** · **SciPy sparse matrices** · **Character n-grams** · **Jaccard and TF-IDF similarity** · **Adaptive prefix blocking**
+
+---
+
 Name matching between `customers` (40 files of ~1M rows) and `entities` (~200k rows).
 Output: lastname and firstname distances (Jaccard, weighted Jaccard, TF-IDF cosine) plus the year gap, for candidate pairs. No combination, no decision.
 
