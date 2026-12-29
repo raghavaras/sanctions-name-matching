@@ -14,7 +14,7 @@ This tool normalises names, deduplicates identical records and narrows the searc
 
 **4 hours runtime on 40 million records**, with **99% reduction in pairs vs exhaustive comparison** and **97% recall on labelled matches**.
 
-![Candidate pairs and matching performance](docs/name_matching.png)
+
 
 ### Quick start
 
